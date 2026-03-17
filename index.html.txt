@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Golf Tracker Ultra</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+
+body{
+font-family:-apple-system,BlinkMacSystemFont;
+background:#0b3d2e;
+margin:0;
+color:white;
+}
+
+header{
+background:#06251c;
+padding:20px;
+text-align:center;
+font-size:24px;
+font-weight:bold;
+}
+
+.section{
+background:#145a42;
+margin:12px;
+padding:16px;
+border-radius:12px;
+}
+
+input,select{
+padding:8px;
+margin:5px;
+border-radius:6px;
+border:none;
+}
+
+button{
+padding:10px;
+border:none;
+border-radius:10px;
+background:#2ecc71;
+font-weight:bold;
+}
+
+.stat{
+margin-top:5px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>⛳ Golf Tracker Ultra</header>
+
+<div class="section">
+
+<h3>Score Tracker</h3>
+
+<input id="holeScore" placeholder="Score">
+<input id="putts" placeholder="Putts">
+
+<select id="gir">
+<option>GIR No</option>
+<option>GIR Yes</option>
+</select>
+
+<select id="fw">
+<option>Fairway No</option>
+<option>Fairway Yes</option>
+</select>
+
+<br>
+
+<button onclick="saveHole()">Save Hole</button>
+
+<div id="roundStats"></div>
+
+</div>
+
+<div class="section">
+
+<h3>GPS Yardage</h3>
+
+<button onclick="getLocation()">Get My GPS</button>
+
+<div id="gps"></div>
+
+</div>
+
+<div class="section">
+
+<h3>Shot Tracker</h3>
+
+<select id="club">
+<option>Driver</option>
+<option>3 Wood</option>
+<option>5 Iron</option>
+<option>7 Iron</option>
+<option>9 Iron</option>
+<option>PW</option>
+<option>SW</option>
+</select>
+
+<input id="distance" placeholder="Distance">
+
+<button onclick="saveShot()">Track Shot</button>
+
+<div id="shots"></div>
+
+</div>
+
+<div class="section">
+
+<h3>Club Recommendation</h3>
+
+<input id="pinDist" placeholder="Distance to Pin">
+
+<button onclick="recommendClub()">Recommend</button>
+
+<div id="clubResult"></div>
+
+</div>
+
+<script>
+
+let scores=[]
+let shots=[]
+
+function saveHole(){
+
+let s=Number(holeScore.value)
+let p=Number(putts.value)
+
+scores.push({score:s,putts:p})
+
+let total=0
+let puttTotal=0
+
+scores.forEach(h=>{
+total+=h.score
+puttTotal+=h.putts
+})
+
+roundStats.innerHTML=
+"Total Score: "+total+
+"<br>Total Putts: "+puttTotal
+
+}
+
+function getLocation(){
+
+navigator.geolocation.getCurrentPosition(pos=>{
+
+gps.innerHTML=
+"Lat: "+pos.coords.latitude.toFixed(5)+
+"<br>Lon: "+pos.coords.longitude.toFixed(5)
+
+})
+
+}
+
+function saveShot(){
+
+let clubUsed=club.value
+let dist=Number(distance.value)
+
+shots.push({club:clubUsed,dist:dist})
+
+let html=""
+
+shots.forEach(s=>{
+html+=s.club+" - "+s.dist+" yds<br>"
+})
+
+shotsDiv=document.getElementById("shots")
+shotsDiv.innerHTML=html
+
+}
+
+function recommendClub(){
+
+let d=Number(pinDist.value)
+
+let clubChoice=""
+
+if(d>230) clubChoice="Driver"
+else if(d>210) clubChoice="3 Wood"
+else if(d>180) clubChoice="5 Iron"
+else if(d>160) clubChoice="7 Iron"
+else if(d>140) clubChoice="9 Iron"
+else if(d>110) clubChoice="PW"
+else clubChoice="SW"
+
+clubResult.innerHTML="Recommended Club: "+clubChoice
+
+}
+
+</script>
+
+</body>
+</html>
